@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Decode · CRYPTPIX{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">EXTRACT & DECRYPT</div><h1>Ekstrak pesan</h1><p class="muted">Ambil data tersembunyi dari gambar, lalu dekripsi menggunakan password.</p></div></div>
+<div class="work-card"><form method="post" enctype="multipart/form-data"><div class="form-section"><h3>01 · Unggah gambar CRYPTPIX</h3><p class="muted">Pilih file PNG asli yang sebelumnya dibuat melalui proses Encode.</p><input class="file-input" type="file" name="image" accept=".png,image/png" required></div><div class="form-section"><h3>02 · Password dekripsi</h3><input type="password" name="password" required placeholder="Masukkan password saat encode"></div><button class="btn">Ekstrak & dekripsi pesan <span>→</span></button></form></div>
+{% if decoded_message is not none %}<div class="result-box result-message"><div><b>✓ Pesan berhasil dibuka</b><pre>{{ decoded_message }}</pre></div></div>{% endif %}
+{% endblock %}

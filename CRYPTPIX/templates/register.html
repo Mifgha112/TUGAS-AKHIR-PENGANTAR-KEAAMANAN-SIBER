@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Daftar · CRYPTPIX{% endblock %}
+{% block auth_content %}
+<div class="auth-card"><div class="eyebrow">BUAT AKUN BARU</div><h1>Mulai gunakan CRYPTPIX</h1><p class="muted">Buat akun untuk menyimpan riwayat aktivitas Anda.</p>
+<form method="post"><label>Username</label><input name="username" required minlength="3" placeholder="Contoh: livaris"><label>Email</label><input type="email" name="email" required placeholder="nama@email.com"><label>Password</label><input type="password" name="password" required minlength="8" placeholder="Minimal 8 karakter"><button class="btn full">Buat akun</button></form>
+<p class="auth-switch">Sudah memiliki akun? <a href="{{ url_for('login') }}">Masuk</a></p></div>
+{% endblock %}

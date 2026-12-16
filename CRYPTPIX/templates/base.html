@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CRYPTPIX{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% if session.get('user_id') %}
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">C</span><span>cryptpix<small>IMAGE SECURITY</small></span></a>
+    <div class="nav-label">MENU UTAMA</div>
+    <a class="nav-link {% if request.endpoint=='dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span>⌂</span> Dashboard</a>
+    <a class="nav-link {% if request.endpoint=='encode' %}active{% endif %}" href="{{ url_for('encode') }}"><span>↗</span> Encode pesan</a>
+    <a class="nav-link {% if request.endpoint=='decode' %}active{% endif %}" href="{{ url_for('decode') }}"><span>↙</span> Decode pesan</a>
+    <a class="nav-link {% if request.endpoint=='history' %}active{% endif %}" href="{{ url_for('history') }}"><span>◷</span> Riwayat</a>
+    <div class="sidebar-bottom"><div class="user-mini"><div class="avatar">{{ session.get('username','U')[0]|upper }}</div><div><b>{{ session.get('username') }}</b><small>Pengguna</small></div></div><a class="logout" href="{{ url_for('logout') }}">Keluar ↗</a></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><span>Secure Image Messaging</span><span class="top-user">● &nbsp; {{ session.get('username') }}</span></header>
+    <div class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+    <footer>CRYPTPIX · Secure your message, hide your secret.</footer>
+  </main>
+</div>
+{% else %}
+<div class="auth-shell">
+  <div class="auth-brand"><span class="brand-mark">C</span><span>cryptpix<small>IMAGE SECURITY</small></span></div>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+  {% block auth_content %}{% endblock %}
+  <p class="auth-foot">CRYPTPIX · AES-256 + LSB Steganography</p>
+</div>
+{% endif %}
+</body></html>

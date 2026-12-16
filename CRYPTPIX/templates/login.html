@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Login · CRYPTPIX{% endblock %}
+{% block auth_content %}
+<div class="auth-card"><div class="eyebrow">SELAMAT DATANG KEMBALI</div><h1>Masuk ke akun Anda</h1><p class="muted">Kelola pesan rahasia dengan lebih aman.</p>
+<form method="post"><label>Username atau email</label><input name="identity" required placeholder="Masukkan username atau email"><label>Password</label><input type="password" name="password" required placeholder="Masukkan password"><button class="btn full">Masuk ke CRYPTPIX</button></form>
+<p class="auth-switch">Belum memiliki akun? <a href="{{ url_for('register') }}">Daftar sekarang</a></p></div>
+{% endblock %}

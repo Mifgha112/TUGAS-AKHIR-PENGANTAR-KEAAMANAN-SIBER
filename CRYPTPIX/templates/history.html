@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Riwayat · CRYPTPIX{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">ACTIVITY LOG</div><h1>Riwayat aktivitas</h1><p class="muted">Daftar proses encode dan decode pada akun Anda.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>No.</th><th>Nama file</th><th>Aktivitas</th><th>Status</th><th>Waktu</th></tr></thead><tbody>{% for row in history %}<tr><td>{{ loop.index }}</td><td>{{ row.filename }}</td><td>{{ row.activity }}</td><td><span class="badge">{{ row.status }}</span></td><td>{{ row.created_at }}</td></tr>{% else %}<tr><td colspan="5" class="empty">Belum ada riwayat aktivitas.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

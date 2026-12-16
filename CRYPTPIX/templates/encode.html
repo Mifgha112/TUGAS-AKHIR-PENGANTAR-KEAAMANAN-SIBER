@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Encode · CRYPTPIX{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">ENCRYPT & HIDE</div><h1>Sembunyikan pesan</h1><p class="muted">Pesan akan dienkripsi menggunakan AES-256 sebelum disisipkan ke gambar.</p></div></div>
+<div class="work-card"><form method="post" enctype="multipart/form-data"><div class="form-section"><h3>01 · Pilih gambar</h3><p class="muted">Gunakan gambar PNG. Format PNG menjaga bit LSB tetap utuh.</p><input class="file-input" type="file" name="image" accept=".png,image/png" required></div><div class="form-section"><h3>02 · Tulis pesan rahasia</h3><textarea name="message" rows="5" required placeholder="Ketik pesan yang ingin Anda sembunyikan..."></textarea></div><div class="form-section"><h3>03 · Password enkripsi</h3><input type="password" name="password" required placeholder="Buat password untuk membuka pesan"><small class="hint">Gunakan password kuat dan bagikan kepada penerima melalui jalur terpisah.</small></div><button class="btn">Enkripsi & sisipkan pesan <span>→</span></button></form></div>
+{% if result_file %}<div class="result-box"><div><b>✓ Pesan berhasil disisipkan</b><p class="muted">Gambar hasil steganografi siap diunduh.</p></div><a class="btn" href="{{ url_for('download', filename=result_file) }}">Unduh gambar PNG</a></div>{% endif %}
+<div class="notice"><b>Catatan:</b> Jangan mengirim gambar melalui layanan yang mengompres atau mengubah ukuran gambar karena dapat merusak data LSB. Gunakan file PNG asli.</div>
+{% endblock %}
